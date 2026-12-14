@@ -11,10 +11,12 @@ from __future__ import annotations
 import logging
 import os
 
+from fastapi import FastAPI
+
 log = logging.getLogger("insurance")
 
 
-def init_telemetry(app) -> None:
+def init_telemetry(app: FastAPI) -> None:
     endpoint = os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT", "").strip()
     if not endpoint:
         log.info("telemetry: OTEL_EXPORTER_OTLP_ENDPOINT unset, tracing disabled")

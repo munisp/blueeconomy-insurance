@@ -340,7 +340,7 @@ async def decide_bind(
 
 async def _claim_sequence(session: AsyncSession, family_code: str, year: int) -> int:
     """Atomic sequence claim; safe under concurrency (upsert + RETURNING)."""
-    row = (
+    row: int = (
         await session.execute(
             text(
                 """
