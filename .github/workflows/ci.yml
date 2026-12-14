@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/multi-market-readiness-20261214]
   pull_request:
 
 jobs:
